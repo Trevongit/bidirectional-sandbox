@@ -4,6 +4,8 @@ terminal-clean.log
 pending-command.txt
 pending-command.txt.lock/
 engine.log
+*.log
+*.log.txt
 *.tmp
 
 # Local agent/runtime metadata
@@ -19,6 +21,7 @@ Thumbs.db
 *.swo
 .idea/
 .vscode/
+*.desktop~
 
 # Common build/cache outputs
 node_modules/
