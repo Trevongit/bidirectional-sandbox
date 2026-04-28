@@ -1,0 +1,27 @@
+# Live collaboration runtime files
+terminal-session.log
+terminal-clean.log
+pending-command.txt
+*.tmp
+
+# Local agent/runtime metadata
+.codex
+.gemini/
+.env
+.env.*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Common build/cache outputs
+node_modules/
+__pycache__/
+.pytest_cache/
+dist/
+build/
+coverage/
