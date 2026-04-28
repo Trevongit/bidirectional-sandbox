@@ -2,6 +2,8 @@
 terminal-session.log
 terminal-clean.log
 pending-command.txt
+pending-command.txt.lock/
+engine.log
 *.tmp
 
 # Local agent/runtime metadata

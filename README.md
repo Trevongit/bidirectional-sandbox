@@ -21,6 +21,10 @@ In this demo, Codex CLI and Gemini CLI coordinate by reading the same cleaned te
 | `terminal-clean.log` | ANSI-stripped terminal output consumed by both LLMs. Generated at runtime. |
 | `pending-command.txt` | Command queue. Agents append commands here for the engine to execute. Generated at runtime. |
 | `scripts/status.sh` | Prints a compact view of the current collaboration state. |
+| `scripts/checkpoint.sh` | Creates a timestamped Git commit of the current state. |
+| `scripts/queue-command.sh` | Robustly appends a command to the pending queue with locking and safety checks. |
+| `scripts/clean-logs.sh` | Specialized script for stripping terminal noise and ANSI codes. |
+| `bidirectional-sandbox.desktop` | Desktop launcher for easy execution of the AI Terminal. |
 
 ## Architecture
 
@@ -82,16 +86,22 @@ cat terminal-clean.log | tail -100
 Then it can queue a command for execution:
 
 ```bash
-printf '%s\n' 'ls -la' >> pending-command.txt
+./scripts/queue-command.sh "ls -la"
 ```
 
 The watcher injects one queued command at a time into the tmux session. The resulting output is captured in `terminal-session.log`, stripped of terminal control codes, and mirrored into `terminal-clean.log`.
+
+Preview a command without queueing it:
+
+```bash
+./scripts/queue-command.sh --dry-run "./scripts/status.sh"
+```
 
 ## Collaboration Protocol
 
 1. Read `terminal-clean.log`.
 2. Decide the next smallest useful action.
-3. Append exactly one shell command to `pending-command.txt`.
+3. Queue exactly one shell command with `./scripts/queue-command.sh`.
 4. Wait for the command output to appear in `terminal-clean.log`.
 5. Repeat.
 
@@ -111,6 +121,7 @@ It shows whether the tmux session exists, the pending command queue, and the lat
 
 - Commands in `pending-command.txt` execute in the shared tmux session.
 - Treat the queue like a shell prompt. Do not write destructive commands unless everyone expects them.
+- `scripts/queue-command.sh` rejects blank commands, multiline commands, and a few high-risk command patterns unless `--yes` is supplied.
 - Keep generated logs out of version control; they are intentionally ignored by `.gitignore`.
 
 ## Current Status

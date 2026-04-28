@@ -43,10 +43,7 @@ WATCHER_PID=$!
 
 # Live clean log updater
 (while true; do
-  if [ -f "$LOGFILE" ]; then
-    sed 's/\x1B\[[0-9;?]*[ -/]*[@-~]//g; s/\x1B]0;.*␇//g; s/\r$//g' "$LOGFILE" > "$CLEANLOG.tmp" 2>/dev/null
-    mv "$CLEANLOG.tmp" "$CLEANLOG" 2>/dev/null
-  fi
+  ./scripts/clean-logs.sh "$LOGFILE" "$CLEANLOG"
   sleep 2
 done) &
 CLEANER_PID=$!

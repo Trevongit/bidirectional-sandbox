@@ -1,31 +1,29 @@
 #!/bin/bash
 # ================================================
-# Bidirectional Sandbox - Launch All
-# Run this in Terminal 3 to start everything cleanly
+# Bidirectional Sandbox - Improved Non-Blocking Launcher
 # ================================================
 
-echo "🧹 Cleaning up old ai-terminal processes..."
-pkill -f ai-terminal.sh 2>/dev/null || true
+cd "$(dirname "$0")" || exit 1
+
+echo "🧹 Cleaning old processes..."
+pkill -f "ai-terminal.sh" 2>/dev/null || true
 sleep 1
 
-echo "🚀 Starting Bidirectional Engine..."
-./ai-terminal.sh &
+echo "🚀 Starting Bidirectional Engine in background..."
+./ai-terminal.sh > engine.log 2>&1 &
 ENGINE_PID=$!
 
-sleep 2
-
 echo ""
-echo "✅ All systems launched!"
+echo "✅ Launch Complete!"
 echo "========================================"
-echo "Terminal 1 → Gemini CLI     (already running)"
-echo "Terminal 2 → Codex CLI      (already running)"
-echo "Terminal 3 → This launcher (monitoring)"
+echo "Terminal 1 → Gemini CLI     (active)"
+echo "Terminal 2 → Codex CLI      (active)"
+echo "Terminal 3 → Free for commands"
 echo ""
-echo "Useful commands:"
+echo "Quick commands:"
 echo "   tmux attach -t exp001          → View live terminal"
-echo "   ./scripts/status.sh            → Check collaboration state"
-echo "   tail -f terminal-clean.log     → Watch live output"
+echo "   ./scripts/status.sh            → Show status"
+echo "   tail -f terminal-clean.log     → Watch live collaboration"
+echo "   ./scripts/queue-command.sh \"ls -la\"   → Safe queue"
 echo ""
-echo "Both LLMs should now be able to see each other via the shared log."
-echo "Press Ctrl+C here to stop the launcher (tmux session keeps running)."
-wait $ENGINE_PID
+echo "Engine running in background (PID $ENGINE_PID)"

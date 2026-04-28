@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bidirectional Sandbox
+Comment=Start the LLM-to-LLM collaboration terminal
+Exec=/home/trev/PROJECTS/workspace007/Bidirectional_sandbox/ai-terminal.sh
+Path=/home/trev/PROJECTS/workspace007/Bidirectional_sandbox
+Terminal=true
+Icon=utilities-terminal
+Categories=Development;
